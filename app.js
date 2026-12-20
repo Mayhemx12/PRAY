@@ -7,8 +7,8 @@ let db;
 let currentDate = new Date();
 let inserts = [];
 let seenInsertIds = [];
+let saveTimeout;
 
-// ---- IndexedDB ----
 function openDB() {
   return new Promise((resolve, reject) => {
     const req = indexedDB.open(DB_NAME, DB_VERSION);
@@ -32,24 +32,25 @@ async function initDB() {
 }
 
 function dateKey(d) {
+  if (typeof d === 'string') return d;
   return d.toISOString().slice(0, 10);
 }
 
-async function saveEntry(date, data) {
+async function saveEntry(dateStr, data) {
   return new Promise((resolve, reject) => {
     const tx = db.transaction(ENTRIES_STORE, 'readwrite');
     const store = tx.objectStore(ENTRIES_STORE);
-    store.put({ date: dateKey(date), ...data, updated: Date.now() });
+    store.put({ date: dateStr, ...data, updated: Date.now() });
     tx.oncomplete = resolve;
     tx.onerror = reject;
   });
 }
 
-async function loadEntry(date) {
+async function loadEntry(dateStr) {
   return new Promise((resolve, reject) => {
     const tx = db.transaction(ENTRIES_STORE, 'readonly');
     const store = tx.objectStore(ENTRIES_STORE);
-    const req = store.get(dateKey(date));
+    const req = store.get(dateStr);
     req.onsuccess = () => resolve(req.result || null);
     req.onerror = reject;
   });
@@ -119,19 +120,22 @@ function markSeen(id) {
   }
 }
 
-// ---- UI helpers ----
-function formatDate(d) {
-  return d.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+function switchView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(name).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.view === name));
 }
 
 async function renderJournal() {
-  document.getElementById('current-date').textContent = formatDate(currentDate);
-  const entry = await loadEntry(currentDate);
+  const dateInput = document.getElementById('entryDate');
+  const key = dateInput.value || dateKey(new Date());
+  const entry = await loadEntry(key);
   document.getElementById('praise').value = entry?.praise || '';
   document.getElementById('repent').value = entry?.repent || '';
   document.getElementById('ask').value = entry?.ask || '';
   document.getElementById('yield').value = entry?.yield || '';
   renderHistory();
+  document.getElementById('saveStatus').textContent = '● Loaded';
 }
 
 async function renderHistory() {
@@ -140,23 +144,31 @@ async function renderHistory() {
   list.innerHTML = dates.map(d => `<div data-date="${d}">${d}</div>`).join('') || '<em>No entries yet</em>';
   list.querySelectorAll('div[data-date]').forEach(el => {
     el.onclick = () => {
-      currentDate = new Date(el.dataset.date + 'T12:00:00');
+      document.getElementById('entryDate').value = el.dataset.date;
       renderJournal();
     };
   });
 }
 
-function switchView(name) {
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.getElementById(name).classList.add('active');
-  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+function debounceSave() {
+  clearTimeout(saveTimeout);
+  saveTimeout = setTimeout(async () => {
+    const dateStr = document.getElementById('entryDate').value;
+    const data = {
+      praise: document.getElementById('praise').value,
+      repent: document.getElementById('repent').value,
+      ask: document.getElementById('ask').value,
+      yield: document.getElementById('yield').value
+    };
+    await saveEntry(dateStr, data);
+    document.getElementById('saveStatus').textContent = '● Saved just now';
+    renderHistory();
+  }, 600);
 }
 
-// ---- Inspiration ----
 function getDailyInsert() {
-  const dayOfYear = Math.floor((currentDate - new Date(currentDate.getFullYear(), 0, 0)) / 86400000);
-  const idx = dayOfYear % inserts.length;
-  return inserts[idx];
+  const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+  return inserts[dayOfYear % inserts.length];
 }
 
 function getUnreadOrRandom() {
@@ -173,13 +185,12 @@ function showInspiration(insert) {
   markSeen(insert.id);
 }
 
-// ---- Library ----
 function renderLibrary() {
   const list = document.getElementById('library-list');
   list.innerHTML = inserts.map(i => `
     <div class="library-item" data-id="${i.id}">
       <strong>${i.title}</strong>
-      <div class="lib-detail" style="display:none;margin-top:0.5rem;color:var(--stone);font-size:0.95rem;">
+      <div class="lib-detail" style="display:none;margin-top:0.5rem;color:var(--text-muted);font-size:0.95rem;">
         <p>${i.meaning}</p>
         <p><em>Prompt:</em> ${i.prompt}</p>
       </div>
@@ -193,48 +204,14 @@ function renderLibrary() {
   });
 }
 
-// ---- Scriptures for Stuck ----
 const scriptures = [
-  {
-    title: "When you're anxious",
-    verse: "Philippians 4:6 - Be anxious for nothing, but in everything by prayer and supplication, with thanksgiving, let your requests be made known to God.",
-    prompt: "Name one specific worry that's been circling in your head, and tell God you're handing it over to Him. Even if you end up needing to hand it over again tomorrow, remind yourself that you already gave it to God … and it would be rude to take it back without asking!"
-  },
-  {
-    title: "When you're grateful",
-    verse: "Psalm 107:1 - Oh, give thanks to the LORD, for He is good! For His mercy endures forever.",
-    prompt: "Finish the sentence \"Thank You LORD for ____________, because it reminds me that You're good\" out loud or on the page, as many things as you can think of to fill in the blank."
-  },
-  {
-    title: "When you're tired",
-    verse: "Matthew 11:28 - “Come to Me, all you who labor and are heavy laden, and I will give you rest.”",
-    prompt: "Tell Him honestly where you're worn out. Whether that's work, family, or just life in general, and ask Him to meet you in the exact spot where you're running on empty."
-  },
-  {
-    title: "When you need guidance",
-    verse: "Proverbs 3:5-6 - Trust in the LORD with all your heart, And lean not on your own understanding; In all your ways acknowledge Him, And He shall direct your paths.",
-    prompt: "Describe the decision in front of you, including the parts you're afraid of getting wrong, and ask God what the next faithful step might be, even if it's a small one."
-  },
-  {
-    title: "Psalm 143:8",
-    verse: "Cause me to hear Your lovingkindness in the morning, For in You do I trust; Cause me to know the way in which I should walk, For I lift up my soul to You.",
-    prompt: "Before you check your phone in the morning, pray this one in your own words, asking God to point you in the right direction for the day ahead."
-  },
-  {
-    title: "When you're hurting",
-    verse: "Psalm 34:18 - The Lord is close to those who are brokenhearted, and He saves those whose spirits are crushed.",
-    prompt: "Say what hurts without cleaning it up or explaining it away, and ask Him to stay close to you through it all."
-  },
-  {
-    title: "When you're afraid",
-    verse: "Isaiah 41:10 - “Fear not, for I am with you; Be not dismayed, for I am your God. I will strengthen you, Yes, I will help you, I will uphold you with My righteous right hand.”",
-    prompt: "Name what scares you, as specifically as you can, give it up to God and ask Him to remind you that you're not facing it alone."
-  },
-  {
-    title: "When you've messed up",
-    verse: "1 John 1:9 - If we confess our sins, He is faithful and just to forgive us our sins and to cleanse us from all unrighteousness.",
-    prompt: "Be specific about what you're sorry for rather than vague, and then thank Him for forgiving you, even if it takes a minute for that to feel true."
-  }
+  { title: "When you're anxious", verse: "Philippians 4:6 - Be anxious for nothing, but in everything by prayer and supplication, with thanksgiving, let your requests be made known to God.", prompt: "Name one specific worry and hand it over." },
+  { title: "When you're grateful", verse: "Psalm 107:1 - Oh, give thanks to the LORD, for He is good! For His mercy endures forever.", prompt: "Finish: Thank You LORD for ____________." },
+  { title: "When you're tired", verse: "Matthew 11:28 - Come to Me, all you who labor and are heavy laden, and I will give you rest.", prompt: "Tell Him where you're worn out." },
+  { title: "When you need guidance", verse: "Proverbs 3:5-6 - Trust in the LORD with all your heart...", prompt: "Describe the decision and ask for the next faithful step." },
+  { title: "When you're hurting", verse: "Psalm 34:18 - The Lord is close to the brokenhearted...", prompt: "Say what hurts without cleaning it up." },
+  { title: "When you're afraid", verse: "Isaiah 41:10 - Fear not, for I am with you...", prompt: "Name what scares you and ask Him to stay close." },
+  { title: "When you've messed up", verse: "1 John 1:9 - If we confess our sins, He is faithful and just to forgive us...", prompt: "Be specific, then thank Him for forgiveness." }
 ];
 
 function renderScriptures() {
@@ -251,8 +228,7 @@ function renderScriptures() {
   container.insertAdjacentHTML('beforeend', html);
   container.querySelectorAll('[data-copy]').forEach(btn => {
     btn.onclick = () => {
-      const s = scriptures[btn.dataset.copy];
-      navigator.clipboard.writeText(s.verse);
+      navigator.clipboard.writeText(scriptures[btn.dataset.copy].verse);
       btn.textContent = 'Copied!';
       setTimeout(() => btn.textContent = 'Copy verse', 1500);
     };
@@ -264,34 +240,62 @@ function renderScriptures() {
       ask.value = (ask.value ? ask.value + '\n\n' : '') + s.verse + '\n' + s.prompt;
       switchView('journal');
       ask.focus();
+      debounceSave();
     };
   });
 }
 
-// ---- Event wiring ----
+function buildFormattedText() {
+  const date = document.getElementById('entryDate').value;
+  const labels = { praise: 'P - PRAISE & GRATITUDE', repent: 'R - REPENT & RELEASE', ask: 'A - ASK & INTERCEDE', yield: 'Y - YIELD & LISTEN' };
+  let out = `P.R.A.Y. Journal - ${date}\n${'='.repeat(34)}\n\n`;
+  ['praise','repent','ask','yield'].forEach(id => {
+    const val = document.getElementById(id).value.trim() || '(No entry)';
+    out += `${labels[id]}\n${val}\n\n`;
+  });
+  return out.trim();
+}
+
+// Events
 document.querySelectorAll('.nav button').forEach(btn => {
   btn.onclick = () => switchView(btn.dataset.view);
 });
 
-document.getElementById('prev-day').onclick = () => {
-  currentDate.setDate(currentDate.getDate() - 1);
-  renderJournal();
-};
-document.getElementById('next-day').onclick = () => {
-  currentDate.setDate(currentDate.getDate() + 1);
-  renderJournal();
+document.getElementById('entryDate').addEventListener('change', renderJournal);
+
+['praise','repent','ask','yield'].forEach(id => {
+  document.getElementById(id).addEventListener('input', debounceSave);
+});
+
+document.querySelectorAll('.prompt-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    const target = document.getElementById(pill.dataset.target);
+    const starter = pill.dataset.text;
+    target.value = target.value ? `${target.value.trim()}\n${starter}` : starter;
+    target.focus();
+    debounceSave();
+  });
+});
+
+document.getElementById('copyBtn').onclick = async () => {
+  await navigator.clipboard.writeText(buildFormattedText());
+  document.getElementById('copyBtn').textContent = 'Copied!';
+  setTimeout(() => document.getElementById('copyBtn').textContent = 'Copy Entry', 1800);
 };
 
-document.getElementById('save-entry').onclick = async () => {
-  const data = {
-    praise: document.getElementById('praise').value,
-    repent: document.getElementById('repent').value,
-    ask: document.getElementById('ask').value,
-    yield: document.getElementById('yield').value
-  };
-  await saveEntry(currentDate, data);
-  renderHistory();
-  alert('Saved.');
+document.getElementById('downloadBtn').onclick = () => {
+  const blob = new Blob([buildFormattedText()], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `pray-journal-${document.getElementById('entryDate').value}.txt`;
+  a.click();
+};
+
+document.getElementById('clearBtn').onclick = () => {
+  if (confirm('Clear all four sections for this date?')) {
+    ['praise','repent','ask','yield'].forEach(id => document.getElementById(id).value = '');
+    debounceSave();
+  }
 };
 
 document.getElementById('print-btn').onclick = () => window.print();
@@ -308,29 +312,23 @@ document.getElementById('export-btn').onclick = async () => {
 document.getElementById('import-file').onchange = async e => {
   const file = e.target.files[0];
   if (!file) return;
-  const text = await file.text();
   try {
-    const data = JSON.parse(text);
+    const data = JSON.parse(await file.text());
     await importAll(data);
     await renderJournal();
     alert('Imported successfully.');
-  } catch (err) {
+  } catch {
     alert('Import failed: invalid file.');
   }
 };
 
 document.getElementById('inspiration-bubble').onclick = () => {
   const card = document.getElementById('inspiration-card');
-  if (card.classList.contains('open')) {
-    card.classList.remove('open');
-  } else {
-    showInspiration(getDailyInsert());
-  }
+  if (card.classList.contains('open')) card.classList.remove('open');
+  else showInspiration(getDailyInsert());
 };
-
 document.getElementById('insp-shuffle').onclick = () => showInspiration(getUnreadOrRandom());
 document.getElementById('insp-close').onclick = () => document.getElementById('inspiration-card').classList.remove('open');
-
 document.getElementById('insp-drop').onclick = () => {
   const prompt = document.getElementById('insp-prompt').textContent;
   const ask = document.getElementById('ask');
@@ -338,18 +336,20 @@ document.getElementById('insp-drop').onclick = () => {
   document.getElementById('inspiration-card').classList.remove('open');
   switchView('journal');
   ask.focus();
+  debounceSave();
 };
 
-// ---- Init ----
 async function init() {
   await initDB();
   const res = await fetch('inserts.json');
   inserts = await res.json();
   renderLibrary();
   renderScriptures();
+
+  const dateInput = document.getElementById('entryDate');
+  dateInput.value = dateKey(new Date());
   await renderJournal();
 
-  // PWA
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }

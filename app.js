@@ -205,13 +205,41 @@ function renderLibrary() {
 }
 
 const scriptures = [
-  { title: "When you're anxious", verse: "Philippians 4:6 - Be anxious for nothing, but in everything by prayer and supplication, with thanksgiving, let your requests be made known to God.", prompt: "Name one specific worry and hand it over." },
-  { title: "When you're grateful", verse: "Psalm 107:1 - Oh, give thanks to the LORD, for He is good! For His mercy endures forever.", prompt: "Finish: Thank You LORD for ____________." },
-  { title: "When you're tired", verse: "Matthew 11:28 - Come to Me, all you who labor and are heavy laden, and I will give you rest.", prompt: "Tell Him where you're worn out." },
-  { title: "When you need guidance", verse: "Proverbs 3:5-6 - Trust in the LORD with all your heart...", prompt: "Describe the decision and ask for the next faithful step." },
-  { title: "When you're hurting", verse: "Psalm 34:18 - The Lord is close to the brokenhearted...", prompt: "Say what hurts without cleaning it up." },
-  { title: "When you're afraid", verse: "Isaiah 41:10 - Fear not, for I am with you...", prompt: "Name what scares you and ask Him to stay close." },
-  { title: "When you've messed up", verse: "1 John 1:9 - If we confess our sins, He is faithful and just to forgive us...", prompt: "Be specific, then thank Him for forgiveness." }
+  {
+    title: "When you're anxious",
+    verse: "Philippians 4:6-7 (NKJV) — Be anxious for nothing, but in everything by prayer and supplication, with thanksgiving, let your requests be made known to God; and the peace of God, which surpasses all understanding, will guard your hearts and minds through Christ Jesus.",
+    prompt: "Name one specific worry that's been circling in your head, and tell God you're handing it over to Him."
+  },
+  {
+    title: "When you're grateful",
+    verse: "Psalm 107:1 (NKJV) — Oh, give thanks to the Lord, for He is good! For His mercy endures forever.",
+    prompt: "Finish the sentence: Thank You LORD for ____________, because it reminds me that You're good."
+  },
+  {
+    title: "When you're tired",
+    verse: "Matthew 11:28 (NKJV) — Come to Me, all you who labor and are heavy laden, and I will give you rest.",
+    prompt: "Tell Him honestly where you're worn out and ask Him to meet you there."
+  },
+  {
+    title: "When you need guidance",
+    verse: "Proverbs 3:5-6 (NKJV) — Trust in the Lord with all your heart, And lean not on your own understanding; In all your ways acknowledge Him, And He shall direct your paths.",
+    prompt: "Describe the decision in front of you and ask God for the next faithful step."
+  },
+  {
+    title: "When you're hurting",
+    verse: "Psalm 34:18 (NKJV) — The Lord is near to those who have a broken heart, And saves such as have a contrite spirit.",
+    prompt: "Say what hurts without cleaning it up, and ask Him to stay close."
+  },
+  {
+    title: "When you're afraid",
+    verse: "Isaiah 41:10 (NKJV) — Fear not, for I am with you; Be not dismayed, for I am your God. I will strengthen you, Yes, I will help you, I will uphold you with My righteous right hand.",
+    prompt: "Name what scares you and ask Him to remind you that you're not facing it alone."
+  },
+  {
+    title: "When you've messed up",
+    verse: "1 John 1:9 (NKJV) — If we confess our sins, He is faithful and just to forgive us our sins and to cleanse us from all unrighteousness.",
+    prompt: "Be specific about what you're sorry for, then thank Him for forgiving you."
+  }
 ];
 
 function renderScriptures() {

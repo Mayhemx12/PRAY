@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P.R.A.Y. - Daily Quiet Time Journal</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #141210;
+      --bg-card: #1c1916;
+      --bg-input: #24201c;
+      --border-soft: rgba(218, 185, 132, 0.16);
+      --border-glow: rgba(218, 185, 132, 0.45);
+      --gold: #d9b57c;
+      --gold-dim: #a68654;
+      --text-main: #ede6dc;
+      --text-muted: #a89f93;
+      --accent-sage: #7c9482;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(217, 181, 124, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(124, 148, 130, 0.05) 0%, transparent 45%);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    .container { max-width: 780px; margin: 0 auto; }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.75rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.65rem;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.4rem, 5vw, 3.4rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 540px;
+      margin: 0.85rem auto 1.4rem;
+    }
+
+    .date-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .date-bar input[type="date"] {
+      background: transparent;
+      border: none;
+      color: var(--gold);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      outline: none;
+      color-scheme: dark;
+    }
+
+    .step-grid { display: flex; flex-direction: column; gap: 1.75rem; }
+
+    .pray-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 1.75rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      transition: border-color 0.25s ease;
+    }
+
+    .pray-card:focus-within { border-color: var(--border-glow); }
+
+    .card-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .letter-badge {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.35rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .step-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .guidance { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 0.9rem; }
+
+    .prompts { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
+
+    .prompt-pill {
+      background: rgba(217, 181, 124, 0.08);
+      border: 1px solid rgba(217, 181, 124, 0.2);
+      color: var(--gold);
+      font-size: 0.78rem;
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .prompt-pill:hover {
+      background: rgba(217, 181, 124, 0.16);
+      border-color: var(--gold);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    textarea:focus { border-color: var(--gold-dim); }
+    textarea::placeholder { color: #6e665c; }
+
+    .actions {
+      margin-top: 2.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .save-status { font-size: 0.84rem; color: var(--accent-sage); }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
+    button {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.65rem 1.2rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid var(--border-soft);
+    }
+
+    .btn-primary { background: var(--gold); color: #161310; border-color: var(--gold); }
+    .btn-primary:hover { background: #e5c48e; }
+    .btn-secondary { background: var(--bg-card); color: var(--text-main); }
+    .btn-secondary:hover { border-color: var(--gold-dim); color: var(--gold); }
+    .btn-ghost { background: transparent; color: var(--text-muted); }
+    .btn-ghost:hover { color: #e07a6c; border-color: rgba(224, 122, 108, 0.35); }
+
+    footer { text-align: center; margin-top: 3rem; color: #6e665c; font-size: 0.8rem; }
+
+    @media print {
+      body { background: #ffffff; color: #1a1a1a; padding: 0; }
+      .pray-card { background: #ffffff; border: 1px solid #cccccc; box-shadow: none; break-inside: avoid; }
+      .prompts, .actions, footer { display: none; }
+      textarea { background: #ffffff; color: #1a1a1a; border: 1px solid #dddddd; }
+      .letter-badge, .eyebrow { color: #7a5c2e; }
+      .step-title, h1 { color: #111111; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Daily Quiet Time</div>
+      <h1>P.R.A.Y. Journal</h1>
+      <p class="subtitle">A simple, unhurried rhythm to ground your heart, release what you are carrying, and rest in grace.</p>
+      <div class="date-bar">
+        <span>Entry Date:</span>
+        <input type="date" id="entryDate" />
+      </div>
+    </header>
+
+    <main class="step-grid">
+      <section class="pray-card">
+        <div class="card-header">
+          <span class="letter-badge">P</span>
+          <h2 class="step-title">Praise &amp; Gratitude</h2>
+        </div>
+        <p class="guidance">Begin by shifting your focus from the weight of the day to who God is and the quiet graces still present in your life.</p>
+        <div class="prompts">
+          <span class="prompt-pill" data-target="praise" data-text="Lord, today I thank You for... ">+ Thank You for...</span>
+          <span class="prompt-pill" data-target="praise" data-text="I praise You because You are... ">+ Attribute of God</span>
+          <span class="prompt-pill" data-target="praise" data-text="One small mercy I noticed today was... ">+ Small mercy today</span>
+        </div>
+        <textarea id="praise" placeholder="Write a few words of thanks or worship..."></textarea>
+      </section>
+
+      <section class="pray-card">
+        <div class="card-header">
+          <span class="letter-badge">R</span>
+          <h2 class="step-title">Repent &amp; Release</h2>
+        </div>
+        <p class="guidance">Bring any guilt, frustration, fear, or missteps into the light honestly, not to beat yourself up, but to receive forgiveness and lay down heavy burdens.</p>
+        <div class="prompts">
+          <span class="prompt-pill" data-target="repent" data-text="Lord, forgive me for... ">+ Forgive me for...</span>
+          <span class="prompt-pill" data-target="repent" data-text="I am holding onto resentment or worry about... ">+ Releasing worry</span>
+          <span class="prompt-pill" data-target="repent" data-text="Help me extend grace to myself and others where I fell short in... ">+ Receiving grace</span>
+        </div>
+        <textarea id="repent" placeholder="Be honest with God. Nothing here is too messy..."></textarea>
+      </section>
+      <section class="pray-card">
+        <div class="card-header">
+          <span class="letter-badge">A</span>
+          <h2 class="step-title">Ask &amp; Intercede</h2>
+        </div>
+        <p class="guidance">Speak plainly about what you and the people you love truly need right now: strength, wisdom, provision, healing, or peace.</p>
+        <div class="prompts">
+          <span class="prompt-pill" data-target="ask" data-text="Please protect and guide my family, especially... ">+ Pray for family</span>
+          <span class="prompt-pill" data-target="ask" data-text="Give me strength and clarity today for... ">+ Strength for today</span>
+          <span class="prompt-pill" data-target="ask" data-text="Lord, I need Your provision and help with... ">+ Provision &amp; help</span>
+        </div>
+        <textarea id="ask" placeholder="Bring your requests boldly and specifically..."></textarea>
+      </section>
+
+      <section class="pray-card">
+        <div class="card-header">
+          <span class="letter-badge">Y</span>
+          <h2 class="step-title">Yield &amp; Listen</h2>
+        </div>
+        <p class="guidance">Take a slow breath. Hand over the outcomes you cannot control, and listen for any quiet verse, thought, or reassurance.</p>
+        <div class="prompts">
+          <span class="prompt-pill" data-target="yield" data-text="Lord, I surrender control over... ">+ I surrender...</span>
+          <span class="prompt-pill" data-target="yield" data-text="Help me trust Your timing with... ">+ Trusting Your timing</span>
+          <span class="prompt-pill" data-target="yield" data-text="The truth I want to carry into sleep or tomorrow is... ">+ Truth to hold onto</span>
+        </div>
+        <textarea id="yield" placeholder="Write a closing prayer of trust or any quiet thought on your heart..."></textarea>
+      </section>
+    </main>
+
+    <div class="actions">
+      <span class="save-status" id="saveStatus">&#9679; Saved automatically on this device</span>
+      <div class="btn-group">
+        <button type="button" class="btn-secondary" id="copyBtn">Copy Entry</button>
+        <button type="button" class="btn-primary" id="downloadBtn">Download .TXT</button>
+        <button type="button" class="btn-ghost" id="clearBtn">Clear Page</button>
+      </div>
+    </div>
+
+    <footer>
+      P.R.A.Y. Quiet Time Companion &bull; Private &amp; stored locally in your browser
+    </footer>
+  </div>
+
+  <script>
+    const fields = ['praise', 'repent', 'ask', 'yield'];
+    const dateInput = document.getElementById('entryDate');
+    const saveStatus = document.getElementById('saveStatus');
+
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.value = today;
+
+    function getStorageKey() {
+      return `pray_journal_${dateInput.value || today}`;
+    }
+
+    function loadEntry() {
+      const saved = JSON.parse(localStorage.getItem(getStorageKey()) || '{}');
+      fields.forEach(id => {
+        document.getElementById(id).value = saved[id] || '';
+      });
+    }
+
+    function saveEntry() {
+      const data = {};
+      fields.forEach(id => {
+        data[id] = document.getElementById(id).value;
+      });
+      localStorage.setItem(getStorageKey(), JSON.stringify(data));
+      saveStatus.textContent = '\u25CF Saved just now';
+    }
+
+    fields.forEach(id => {
+      document.getElementById(id).addEventListener('input', saveEntry);
+    });
+
+    dateInput.addEventListener('change', loadEntry);
+
+    document.querySelectorAll('.prompt-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        const target = document.getElementById(pill.dataset.target);
+        const starter = pill.dataset.text;
+        target.value = target.value ? `${target.value.trim()}\n${starter}` : starter;
+        target.focus();
+        saveEntry();
+      });
+    });
+
+    function buildFormattedText() {
+      const labels = {
+        praise: 'P - PRAISE & GRATITUDE',
+        repent: 'R - REPENT & RELEASE',
+        ask: 'A - ASK & INTERCEDE',
+        yield: 'Y - YIELD & LISTEN'
+      };
+      let out = `P.R.A.Y. Journal - ${dateInput.value}\n${'='.repeat(34)}\n\n`;
+      fields.forEach(id => {
+        const val = document.getElementById(id).value.trim() || '(No entry)';
+        out += `${labels[id]}\n${val}\n\n`;
+      });
+      return out.trim();
+    }
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(buildFormattedText());
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => (btn.textContent = 'Copy Entry'), 1800);
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      const blob = new Blob([buildFormattedText()], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `pray-journal-${dateInput.value}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      if (confirm('Clear all four sections for this date?')) {
+        fields.forEach(id => (document.getElementById(id).value = ''));
+        saveEntry();
+      }
+    });
+
+    loadEntry();
+  </script>
+</body>
+</html>

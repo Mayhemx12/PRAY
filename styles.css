@@ -1,0 +1,285 @@
+:root {
+  --parchment: #F4EFE6;
+  --card: #FBF8F3;
+  --ink: #2F2A24;
+  --stone: #6B6257;
+  --hairline: #DFD7C8;
+  --accent: #5E6B52;
+  --accent-soft: #8A9A7A;
+  --shadow: rgba(47, 42, 36, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+h1, h2, h3, .serif {
+  font-family: "Libre Baskerville", "Georgia", serif;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.app-header {
+  background: var(--card);
+  border-bottom: 1px solid var(--hairline);
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav button {
+  background: transparent;
+  border: 1px solid var(--hairline);
+  color: var(--stone);
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.15s ease;
+}
+
+.nav button.active,
+.nav button:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 4rem;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 1px 3px var(--shadow);
+}
+
+.date-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.date-nav button {
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 0.4rem 0.7rem;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.current-date {
+  font-family: "Libre Baskerville", serif;
+  font-size: 1.2rem;
+  flex: 1;
+  text-align: center;
+}
+
+.pray-section {
+  margin-bottom: 1.5rem;
+}
+
+.pray-section h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+textarea {
+  width: 100%;
+  min-height: 100px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.7;
+  background: #fff;
+  color: var(--ink);
+  resize: vertical;
+}
+
+textarea:focus {
+  outline: 2px solid var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.controls button,
+.btn {
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.controls button:hover,
+.btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.history-drawer {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--hairline);
+  padding-top: 1rem;
+}
+
+.history-list {
+  max-height: 200px;
+  overflow-y: auto;
+  font-size: 0.9rem;
+}
+
+.history-list div {
+  padding: 0.3rem 0;
+  cursor: pointer;
+  color: var(--stone);
+}
+
+.history-list div:hover {
+  color: var(--accent);
+}
+
+.inspiration-bubble {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 20;
+  border: none;
+}
+
+.inspiration-card {
+  position: fixed;
+  bottom: 5rem;
+  right: 1.5rem;
+  width: min(360px, calc(100vw - 2rem));
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  z-index: 21;
+  display: none;
+}
+
+.inspiration-card.open {
+  display: block;
+}
+
+.inspiration-card h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.inspiration-card p {
+  font-size: 0.9rem;
+  margin: 0.5rem 0;
+  color: var(--stone);
+}
+
+.library-item {
+  cursor: pointer;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.library-item:hover {
+  color: var(--accent);
+}
+
+.scripture-item {
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.scripture-item button {
+  margin-top: 0.4rem;
+  margin-right: 0.4rem;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+  .app-header, .nav, .controls, .inspiration-bubble, .history-drawer, .date-nav button {
+    display: none !important;
+  }
+  main {
+    max-width: none;
+    padding: 0;
+  }
+  .card {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+  textarea {
+    border: none;
+    min-height: 120px;
+  }
+  @page {
+    size: 5.5in 8.5in;
+    margin: 0.5in;
+  }
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P.R.A.Y. Guided Daily Prayer Journal</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#5E6B52">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="app-title">P.R.A.Y. Journal</h1>
+    <nav class="nav">
+      <button data-view="journal" class="active">Journal</button>
+      <button data-view="guide">Guide</button>
+      <button data-view="stuck">When Stuck</button>
+      <button data-view="library">Bonus Words</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- JOURNAL VIEW -->
+    <section id="journal" class="view active">
+      <div class="card">
+        <div class="date-nav">
+          <button id="prev-day">←</button>
+          <div class="current-date" id="current-date"></div>
+          <button id="next-day">→</button>
+        </div>
+        <div class="pray-section">
+          <h3>P — Praise</h3>
+          <textarea id="praise" placeholder="Thank God for who He is and what He has done..."></textarea>
+        </div>
+        <div class="pray-section">
+          <h3>R — Repent</h3>
+          <textarea id="repent" placeholder="Be honest about where you've missed the mark..."></textarea>
+        </div>
+        <div class="pray-section">
+          <h3>A — Ask</h3>
+          <textarea id="ask" placeholder="Bring your needs and the needs of others..."></textarea>
+        </div>
+        <div class="pray-section">
+          <h3>Y — Yield</h3>
+          <textarea id="yield" placeholder="Hand the outcome over to God..."></textarea>
+        </div>
+        <div class="controls">
+          <button id="save-entry">Save</button>
+          <button id="print-btn">Print A5</button>
+          <button id="export-btn">Export JSON</button>
+          <label class="btn" style="display:inline-block;cursor:pointer;">
+            Import JSON
+            <input type="file" id="import-file" accept=".json" style="display:none;">
+          </label>
+        </div>
+      </div>
+      <div class="history-drawer">
+        <h3 class="serif">Past Entries</h3>
+        <div class="history-list" id="history-list"></div>
+      </div>
+    </section>
+
+    <!-- GUIDE VIEW -->
+    <section id="guide" class="view">
+      <div class="card">
+        <h2 class="serif">From the Author & Family</h2>
+        <p>From the bottom of our hearts, thank you for trusting our guide to help you grow in your walk with the LORD! Our family's prayer for you is that you can find new, deeper, more meaningful connections with God, to truly know Him, so on that day, He will say to you, “Well done, good and faithful servant.”</p>
+        <p>Prayer Journals have been a huge part of my own spiritual growth, but I would be lying if I said that I still use them consistently. Through some spiritual renewal I have been burning with a passion to know God more intimately, to do what He wants, not just give Him my shopping list for the week.</p>
+        <p>Journaling has always been a struggle for me, though a new pen or a spiffy new journal will usually be just the motivation I need to get back in step with what I should be doing, daily. Thus, I’ve made this Prayer Journal for myself, as much as anybody else! To help remember each day, to follow along while my heart pours out with a pen, not trying to think of what the next part is or any distractions, simply holding a pen & some paper and getting close with God.</p>
+      </div>
+      <div class="card">
+        <h2 class="serif">Introduction</h2>
+        <p>You've probably had that moment, where you sit down, close your eyes, tell yourself it's time to pray, and then nothing comes. Perhaps your mind jumps straight to your to-do list, or you say the same two sentences you always say and wonder, “does this even count as praying?”</p>
+        <p>If that sounds like you, you're in very good company, because wanting to pray and knowing what to say are two very different things. Most people who follow Jesus have wanted to pray more, or better, or just differently, but then felt stuck on how to actually do it. Maybe you're brand new to faith and nobody has ever shown you where to start, or maybe you've been in church for years, you can bow your head with the best of them during a group prayer, and yet alone in your living room it feels strangely awkward.</p>
+        <p>So let's take the pressure off right now, because feeling awkward doesn't mean you're doing it wrong! Getting distracted doesn't mean God has stopped listening, He is patient! The goal here isn't to be flawless at prayer but to keep showing up, perfect or not, again and again.</p>
+        <p>Here's the heart of this journal guide: Prayer is a relationship and not a performance. You don't need fancy words or a perfect script, a quiet cabin, or an hour of free time. God isn't grading your vocabulary! A friendship grows through honest conversation, and prayer is simply that, honest conversation with the One who already knows you and still wants to hear from you.</p>
+        <p>That said… "just talk to God" can feel like an advice suitcase with no handle on it, and when you don't know what to say a little structure can go a long way. This guided journal gives you a simple framework called the P.R.A.Y. method, which is four small steps, Praise, Repent, Ask, and Yield, that give your prayers a natural flow, and you can think of it less as a formula and more as a set of handrails, to grab when you need them and let go of when you don't.</p>
+        <p>There's one more piece I want to introduce early, which is writing your prayers down. Because a prayer that lives only in your head tends to evaporate by lunchtime, while a prayer on paper becomes something you can come back to a few weeks or months later, to reflect upon what you asked for, what changed, and how God has showed up in ways you probably haven't noticed!</p>
+      </div>
+      <div class="card">
+        <h2 class="serif">The P.R.A.Y. Method: A Simple Way to Start</h2>
+        <p>P.R.A.Y. is an acronym for four things you can say to God, and you don't have to do them in a perfect order or write an essay for each one, since a sentence or two under each letter is plenty, and some days you'll spend most of your time on one step and barely touch the others, which is completely fine.</p>
+        <h3>P: Praise</h3>
+        <p><strong>What it means:</strong> Think of Praise as telling God what's good about Him, or thanking Him for something specific. To put it simply, it's just noticing who God is and what He has done in your life, out loud & on the page.</p>
+        <p><strong>Why it matters:</strong> Starting here shifts your attention off your problems and onto God, which often calms you down before you've ever asked for anything. It helps you remember that you're talking to someone good, not someone you need to impress, but the Creator who loves you!</p>
+        <p><strong>What it might sound like:</strong></p>
+        <ul>
+          <li>"God, thank You for waking me up this morning, for the people in my life who love me even when I'm grumpy, and for the coffee that's making this whole conversation possible."</li>
+          <li>"You've been patient with me for a long time, and I'm grateful that You don't get tired of me, even on the days I forget to check in, or only when I need something."</li>
+          <li>"Thank You for the way You came through for our family last month, when money was tight and I couldn't see a way forward. You always provide exactly what we need, just like You said You will in Matthew 6:26."</li>
+        </ul>
+        <h3>R: Repent</h3>
+        <p><strong>What it means:</strong> Repent is a churchy word for a simple idea, which is being honest about where you've missed the mark and turning back toward God. When I first learned the word Repent, it was described to me simply - to turn away. Of course there is depth to those few words, but it starts in your heart, with these next words that are so hard for any of us to say, “I’m Sorry.”</p>
+        <p><strong>Why it matters:</strong> Hiding things from God doesn't work, and it's exhausting! Naming these “hidden things” lets you stop carrying them. This step isn't about beating yourself up, it's about coming clean with the One who offers forgiveness, freely!</p>
+        <p><strong>What it might sound like:</strong></p>
+        <ul>
+          <li>"I snapped at my family yesterday over something small, and I'm sorry. Please help me slow down, and give me the humility to apologize to them face to face when I get home."</li>
+          <li>"I've been avoiding You lately, I’m sorry, I don’t know why… whether it's busy-ness, embarrassment, or just a lack of motivation? But I'm here now, and I want to try again."</li>
+          <li>"I've been holding a grudge against someone this week, and I keep replaying the conversation in my head. Please help me let it go, even if I don’t feel ready to."</li>
+        </ul>
+        <h3>A: Ask</h3>
+        <p><strong>What it means:</strong> Ask is bringing your needs, and the needs of the people around you, to God. I encourage you to bring extra paper with you and just write, pray for your family by name, your neighbor, that one guy who always parks too close to your car at work. You are in the presence of the Almighty God, don’t skimp out now! Cover the big things and the small things, and if you still have time and the will to write more, maybe ask a little something for yourself as well.</p>
+        <p><strong>Why it matters:</strong> The Bible invites us to ask again and again. You don't need to wait until your request sounds spiritual enough, because if it matters to you, it matters to Him! Whether it's a health scare or a stressful commute, if you think it’s too little to bother with, let God decide what’s important, ask!</p>
+        <p><strong>What it might sound like:</strong></p>
+        <ul>
+          <li>"Please give me patience with my coworker, who keeps interrupting me in meetings. Help me respond with kindness even when I'd rather be sarcastic."</li>
+          <li>"My friend Sam is waiting on test results this week, please be close to her and her family today! Give them a peace that doesn't depend on what the doctor says, just as You say You will in Philippians 4:7."</li>
+          <li>"I have a big decision to make this week, and I can see benefits no matter which choice I make. Please show me what to do, or at least give me the next small step I should take."</li>
+        </ul>
+        <h3>Y: Yield</h3>
+        <p><strong>What it means:</strong> Yield is handing the outcome over to God. It sounds like telling Him, "I'm trusting You with this, even if it doesn't go the way I'd choose," and meaning it as best you can. If you barely mean it, just the act of speaking and writing it still shows faith!</p>
+        <p><strong>Why it matters:</strong> This is the step that turns prayer from a wish list into a relationship. This is where a lot of peace shows up, because you're no longer trying to control every outcome by yourself.</p>
+        <p><strong>What it might sound like:</strong></p>
+        <ul>
+          <li>"I really want this job, and I've been planning around it for weeks, but I trust You more than I trust my plan. Please lead me where You want me, and the peace to accept the answer."</li>
+          <li>"I don't understand what's happening in my family right now, and I sure can't fix it! I'm putting ALL of it in Your hands, and asking You to help me stop trying to carry it myself."</li>
+          <li>"Whatever today holds, the good parts and the frustrating parts, help me respond well and stay close to You through all of it."</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2 class="serif">How to Use the Daily Pages</h2>
+        <p>Each daily page follows the four steps, with room to jot a few lines under each one. Short phrases, half-sentences, and bullet points are all perfectly fine, since nobody is going to read it except you and God.</p>
+        <p>Five minutes a day is enough, and a consistent five minutes will do far more for you than an occasional hour you dread, so if you miss a day, or a week, or a month, that isn't failure, and you don't need to go back and catch up, you can simply open to the next blank page and start again, because God isn't keeping a scoreboard, and you don't need to either.</p>
+        <h2 class="serif">Why Write Your Prayers Down</h2>
+        <p>Praying silently in your head is wonderful, and nothing here is meant to replace it, but writing your prayers down gives you a handful of things that silent prayer alone has a hard time providing, and most of them only show up after you've been at it for a few weeks.</p>
+        <ul>
+          <li>You remember what you prayed for, which sounds obvious, but most of us pray about a dozen things on Monday and can't recall half of them by Friday, so having the requests on paper means you can notice when something has shifted, circle back to a prayer you'd forgotten, or follow up with the friend you said you'd pray for.</li>
+          <li>You get to look back and see how God moved, because answers to prayer rarely arrive with fanfare, and they tend to show up slowly, sideways, or in a form you weren't expecting, so when you flip back through a few months of entries you'll often find that a worry you carried for weeks resolved, or a door opened, or you were given strength you didn't think you had, none of which was obvious while you were in the middle of it.</li>
+          <li>Your mind wanders less, since writing slows you down and gives your hands something to do, and when a stray thought about groceries or an unanswered email pops up, you can jot it in the margin and return to your prayer instead of chasing that thought for ten minutes.</li>
+          <li>You get honest faster, because it's much harder to stay vague on paper than in your head, and putting a specific fear or a specific confession into words often reveals what's really going on underneath it, which is a big part of what prayer is for in the first place.</li>
+          <li>You notice patterns, like the same worry showing up every week, or the same person staying on your heart, or the same area of life where you keep asking for help, which can point you toward something God is working on, or something worth talking over with a pastor or a trusted friend.</li>
+          <li>You have something to hold onto in hard seasons, because when you're discouraged, or wondering whether God hears you at all, a notebook full of past prayers and past answers is a quiet, tangible reminder that you've been heard before, and that you've made it through hard stretches before.</li>
+          <li>You build gratitude almost by accident, since looking back naturally turns into thanking, and people who study gratitude and expressive writing have generally found that both can help with stress and mood, although nobody is promising a cure-all, and the real point is simply that thanking God for specific things tends to change how you see your days.</li>
+        </ul>
+        <p>This is also a very old practice, since the people of Israel stacked up stones after crossing the Jordan so that future generations would ask what they meant and hear the story of what God had done (Joshua 4), and the psalmists kept recounting what they'd seen, with Psalm 77:11-12 talking about remembering the works of the Lord and thinking over all He's done, and Psalm 103:2 urging us not to forget any of His benefits.</p>
+        <p>A prayer journal is, in a small way, your own pile of stones, a place where you stack up the evidence of what God has done, so that when you're tired or doubtful you can flip back through it and remember, and the daily pages ahead are set up with exactly that in mind, so when you reach the end of a week or a month, take a few minutes to read back over what you wrote and see what you notice.</p>
+      </div>
+    </section>
+
+    <!-- STUCK VIEW -->
+    <section id="stuck" class="view">
+      <div class="card">
+        <h2 class="serif">When You Don't Know What to Say</h2>
+        <p>Some days prayer feels like talking into a void, when your mind is noisy, your heart is flat, or life is so heavy that you can't find a single sentence worth saying, and if that's today, the good news is that you haven't failed at anything, since almost nobody who prays regularly avoids days like this.</p>
+        <p>Dry days, distracted days, tired days, and seasons when you're angry, confused, or just numb happen to nearly everyone who prays, and none of them disqualify you, because they're part of the long, real relationship you're building, and the relationships that last are usually the ones that make it through the quiet stretches.</p>
+        <p>A few small things can help when the words won't come:</p>
+        <ul>
+          <li>Say it plainly, because a sentence like "God, I don't know what to say, but I'm here, and I want to be honest with You about that" is a real prayer, and probably a better one than most of the polished ones.</li>
+          <li>Shrink the goal, so that one honest sentence counts, and so does sitting quietly for two minutes with your Bible open, or taking a walk while you tell God about your day.</li>
+          <li>Borrow words, since when yours run out you can pray a Scripture back to God, which people have done for thousands of years.</li>
+          <li>Write it down, even if it's messy, even if it's just "I'm tired, I'm distracted, and I'm here anyway," because putting pen to paper gives a wandering mind something to hold onto, and months from now you'll be glad to have a record of the hard days alongside the good ones.</li>
+          <li>Come back tomorrow, because consistency matters far more than any single day, and a quiet or mediocre day is just a day, not a verdict on your faith.</li>
+        </ul>
+        <h3 class="serif">Scriptures to hold onto</h3>
+        <ul>
+          <li><strong>Romans 8:26.</strong> When we don't know what to pray, the Spirit helps us in our weakness and even prays for us in ways words can't capture, which means you don't have to get the words perfect, and you were never supposed to.</li>
+          <li><strong>Matthew 6:7-8.</strong> Jesus tells His followers not to pile up empty words, since the Father already knows what we need before we ask, so honest and short beats long and polished, and you can relax about how it sounds.</li>
+          <li><strong>Psalm 62:8.</strong> Trust God at all times and pour out your heart to Him, because He's a refuge for us, so you can bring Him the messy, unfiltered version, and you don't have to tidy it up first.</li>
+          <li><strong>Philippians 4:6-7.</strong> Don't be anxious about anything, but bring everything to God with thanks, and His peace will guard your heart and mind, so prayer becomes the place where your worry finally gets somewhere to go.</li>
+        </ul>
+      </div>
+      <div class="card" id="scriptures-list">
+        <h2 class="serif">Scriptures to Pray When You're Stuck</h2>
+        <p>I find it far too easy to get stuck at the start of a page, a sentence, a text message, a quick something-or-other. Here are some reliable verses I’ve heard over the years and a brief way to relate it to your current situation. Remember, the Bible is the living word of God, so not all of the comments after the verse may apply to you. Read over the verse for yourself, slowly, and turn it into a quick prayer in your own words.</p>
+        <p>There are so many more references I want to add, although this is a prayer journal and I want to keep the pages free for, you know, journaling! Please use these as a starting point and find new meaningful verses that God shows you, and as always, write them down in the moment!</p>
+        <p>I use the NKJV translation as I really got deeper and closer to God through this translation and the verses I remember are all in this translation. By all means, use a translation that is more comfortable to you, God can speak to us in any language or translation of His Holy Word!</p>
+        <!-- Dynamic scriptures will be added by JS, or hardcode a few -->
+      </div>
+    </section>
+
+    <!-- LIBRARY VIEW -->
+    <section id="library" class="view">
+      <div class="card">
+        <h2 class="serif">Bonus Words Library</h2>
+        <p>Twenty-two short reflections and prompts drawn from names of God, postures of prayer, and honest ways of talking with Him. Click any title to expand.</p>
+        <div id="library-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <button class="inspiration-bubble" id="inspiration-bubble" title="Inspiration">✦</button>
+  <div class="inspiration-card" id="inspiration-card">
+    <h4 id="insp-title" class="serif"></h4>
+    <p id="insp-meaning"></p>
+    <p><strong>Prompt:</strong> <span id="insp-prompt"></span></p>
+    <div class="controls">
+      <button id="insp-shuffle">Shuffle</button>
+      <button id="insp-drop">Drop into today's entry</button>
+      <button id="insp-close">Close</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

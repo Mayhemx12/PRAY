@@ -2,133 +2,61 @@
   {
     "id": 1,
     "title": "Elohim, the Creator",
-    "meaning": "Elohim is the first name for God in the Bible, appearing in Genesis 1:1 where it is simply translated \"God.\" It is a plural-looking Hebrew form that takes singular verbs when it refers to the one true God, which many scholars understand as a way of expressing majesty and fullness, the way a title can carry more weight than a single word could. It shows up thousands of times in the Old Testament, presenting God as the One who speaks the world into being, which makes Him far bigger than anything on your to-do list or your worry list.",
-    "prompt": "Think of one thing that feels out of control this week. Tell the Creator of everything about it in your own words. Then write a line or two about what it means to bring it to Someone who made the whole universe from nothing."
+    "meaning": "The first name for God in Scripture \u2014 the One who speaks the world into being. Bigger than any worry on your list.",
+    "prompt": "Name one thing that feels out of control and tell the Creator about it in your own words."
   },
   {
     "id": 2,
     "title": "Yahweh, \"I AM\"",
-    "meaning": "When Moses asked God His name at the burning bush, the answer was \"I AM WHO I AM\" (Exodus 3:14). The name Yahweh, written with four Hebrew consonants (YHWH), is closely tied to that phrase, pointing to a God who simply is: always present, and never dependent on anyone else for His existence. Out of reverence, many Jewish readers avoided saying the name aloud, so English Bibles usually print it as LORD in small capital letters. The older form \"Jehovah\" came from later blending those consonants with the vowels of the word Adonai (which means \"Lord\"), while \"Yahweh\" is the form most scholars prefer today.",
-    "prompt": "Sit quietly for a minute and simply say \"You are,\" then write down one worry that feels huge, and beside it write \"God is already here,\" as a reminder that nothing you're facing is new to the One who always is."
+    "meaning": "God\u2019s name to Moses: simply \u201cI AM.\u201d Always present, never dependent on anyone else.",
+    "prompt": "Write one worry beside the reminder \u201cGod is already here.\u201d"
   },
   {
     "id": 3,
     "title": "El Shaddai, God Almighty",
-    "meaning": "In Genesis 17:1, God introduces Himself to Abram as El Shaddai, usually translated \"God Almighty.\" While scholars aren't certain about the exact root, with suggestions ranging from \"God of the mountains\" to \"the all-sufficient One,\" the sense across the Old Testament is of a God with more than enough power and provision for the people He promised to care for. He says it to a man who is ninety-nine years old and still waiting on a promise, which is a good reminder that this name tends to show up right when the promise looks impossible.",
-    "prompt": "Name one hope or promise that feels too late or too impossible, pray it to the God who is more than enough, and then write down what you would ask for if you truly believed He could do it."
+    "meaning": "God introduces Himself this way to Abram when the promise still looked impossible. More than enough.",
+    "prompt": "Name one hope that feels too late and pray it to the God who is more than enough."
   },
   {
     "id": 4,
     "title": "Yahweh Yireh, \"The LORD Will Provide\"",
-    "meaning": "In Genesis 22:14, after God provides a ram in place of Isaac on the mountain, Abraham names the place Yahweh Yireh, \"the LORD will provide.\" The Hebrew behind it carries the sense of \"the LORD will see to it,\" or sees ahead, so provision here is less about getting exactly what you pictured and more about being seen in advance by Someone who is already working on what you need.",
-    "prompt": "List 3 needs you're carrying right now, from the small to the serious, pray them to God who sees ahead, and leave space beside each one so you can come back later and write down exactly how your need was met."
+    "meaning": "Abraham\u2019s name for the place where God provided the ram. The sense is \u201cthe LORD will see to it.\u201d",
+    "prompt": "List one need and leave space to note later how it was met."
   },
   {
     "id": 5,
     "title": "Abba, \"Father\"",
-    "meaning": "Jesus prays \"Abba, Father\" in the garden of Gethsemane (Mark 14:36), and Paul says we call out \"Abba\" because of the Spirit living in us (Romans 8:15 and Galatians 4:6). It is an Aramaic word that was an everyday, warm, family word for father, rather than a formal title. It's often translated \"daddy,\" but scholars caution that grown children used it too, so a safer way to hear it is \"my own Father,\" which holds both closeness and respect in the same breath.",
-    "prompt": "Begin your next prayer with just the word \"Father,\" then talk the way you would to someone who loves you and isn't in any hurry. Write down whatever comes out, even if it wanders."
+    "meaning": "The warm, family word Jesus and Paul use for God. Closeness and respect together.",
+    "prompt": "Begin your next prayer simply with \u201cFather\u201d and write whatever comes."
   },
   {
     "id": 6,
     "title": "Immanuel, \"God With Us\"",
-    "meaning": "Immanuel comes from the Hebrew Immanu-El, meaning \"God with us.\" It appears in Isaiah 7:14 and again in Matthew 1:23, where it's applied to Jesus. It is worth noticing that Matthew's gospel opens with that name and closes with Jesus promising, \"I am with you always, to the end of the age\" (Matthew 28:20), so the whole story is bracketed by the idea that God stays.",
-    "prompt": "Think of one place you're dreading this week, whether that's a hospital room, a difficult meeting, or an empty house. Pray \"You're with me there,\" and write down how that changes the way you'll walk in faith."
+    "meaning": "Matthew\u2019s gospel opens and closes with the promise that God stays with us.",
+    "prompt": "Think of one place you\u2019re dreading and pray \u201cYou\u2019re with me there.\u201d"
   },
   {
     "id": 7,
     "title": "Hosanna, \"Save, Please\"",
-    "meaning": "Hosanna comes from the Hebrew hoshia na, which literally means \"save, please\" or \"help, we pray.\" It comes straight out of Psalm 118:25, which is the psalm the crowds were echoing when Jesus rode into Jerusalem and they spread their cloaks and shouted \"Hosanna\" (Matthew 21:9). It began as a plea for rescue, and by Jesus' day it had also become a shout of welcome and praise. The crowd was begging for a Savior and celebrating Him in the very same word, which is a good picture of how praise and need often sit side by side in real prayer.",
-    "prompt": "Write down one thing you need rescuing from right now, then say \"Hosanna\" over it! Meaning both \"please save me\" and \"I trust You to,\" write one line about which half of that feels easier today."
+    "meaning": "A cry that is both a plea for rescue and a shout of praise. Need and trust side by side.",
+    "prompt": "Name one thing you need rescuing from and say \u201cHosanna\u201d over it."
   },
   {
     "id": 8,
     "title": "Amen, \"Truly, So Be It\"",
-    "meaning": "Amen comes from a Hebrew root meaning to be firm, faithful, or trustworthy, and it carries the sense of \"truly,\" \"so be it,\" or \"I agree.\" This is why Jesus often began important statements with it (translated \"truly I tell you\"), and why Paul writes that all of God's promises find their \"yes\" in Christ, so through Him we say \"Amen\" to the glory of God (2 Corinthians 1:20). Saying it at the end of a prayer is a small way of signing your name to everything you just said, trusting that God is faithful enough to hear it.",
-    "prompt": "Finish your next prayer by pausing before you say \"Amen,\" and then say it slowly as a deliberate \"I mean that, and I trust You with it.\" Write down how it felt to close that way."
+    "meaning": "A way of signing your name to what you just prayed \u2014 trusting God is faithful enough to hear it.",
+    "prompt": "Pause before you say Amen today and say it slowly as \u201cI mean that.\u201d"
   },
   {
     "id": 9,
     "title": "Selah, \"Pause, Reflect\"",
-    "meaning": "Selah appears seventy-one times in the Psalms and three times in Habakkuk 3. Honestly, nobody knows for certain exactly what it means, though it is most commonly understood as a pause, a musical interlude, or a call to stop and lift up what you've just heard. Selah often works as a kind of built-in breath mark in the middle of worship. What's reassuring is that even the original songbook of Israel included places where the instructions amounted to \"stop talking for a moment and let that sink in.\"",
-    "prompt": "Read Psalm 46 slowly, stop wherever it says \"Selah,\" and sit in silence for about thirty seconds each time. Write down whatever thoughts rose up in the quiet, even if they felt random."
+    "meaning": "A musical pause in the Psalms \u2014 a built-in breath mark. Even Israel\u2019s songbook said \u201cstop and let that sink in.\u201d",
+    "prompt": "Read a short psalm and pause wherever you see Selah. Write one thing that rose up."
   },
   {
     "id": 10,
-    "title": "Maranatha, \"Come, Lord\"",
-    "meaning": "Maranatha is an Aramaic phrase that Paul leaves untranslated in 1 Corinthians 16:22. Because the original is written without spaces, it can be read two ways: either marana tha (\"Our Lord, come\") or maran atha (\"Our Lord has come\"). It may have been a prayer for Jesus' return or a confession that He's already here, and early Christians likely held both in mind. The Bible closes with a very similar prayer in Revelation 22:20, \"Come, Lord Jesus,\" making it one of the oldest short prayers in the Christian faith.",
-    "prompt": "On a day when the world feels especially broken, pray \"Come, Lord Jesus\" slowly and without adding anything to it, then write down one thing you'd love to see made right when He does."
-  },
-  {
-    "id": 11,
-    "title": "Ebenezer, \"Stone of Help\"",
-    "meaning": "In 1 Samuel 7:12, after God helps Israel in a battle, Samuel sets up a stone and names it Ebenezer, \"stone of help,\" saying, \"Thus far the LORD has helped us.\" The hymn \"Come, Thou Fount of Every Blessing\" later made the word familiar. It is essentially a monument to remembering, in the same spirit as the stones in Joshua 4, and it's the perfect picture of what a prayer journal does, since every page you fill is a small stone saying \"here's where God showed up.\"",
-    "prompt": "Write your own Ebenezer by finishing the sentence \"Thus far the Lord has helped me with ...,\" and then add the date, so that future you can find it on a day when you've forgotten."
-  },
-  {
-    "id": 12,
     "title": "Shalom, \"Wholeness\"",
-    "meaning": "Shalom is usually translated \"peace,\" but the Hebrew idea is much bigger than a quiet mind or the absence of conflict. It carries the sense of wholeness, completeness, wellbeing, and things being the way they were meant to be, which is why it works as both a greeting and a blessing. Isaiah 26:3 speaks of God keeping in perfect shalom those whose minds are fixed on Him, and in John 14:27 Jesus says He leaves His peace with us, not as the world gives, suggesting it's a gift that holds up even when circumstances don't.",
-    "prompt": "Ask God for shalom in one specific area where things feel broken or incomplete, whether that's a relationship, your health, or your finances, and write down what \"things being the way they were meant to be\" would actually look like there."
-  },
-  {
-    "id": 13,
-    "title": "Hesed, \"Steadfast Love\"",
-    "meaning": "Hesed is one of the richest words in the Hebrew Bible, and English translators have wrestled with it for centuries, rendering it as \"steadfast love,\" \"unfailing love,\" \"lovingkindness,\" or \"mercy.\" It describes a loyal, covenant-keeping love that sticks around and doesn't quit when the other person falls short. Psalm 136 repeats the line \"His steadfast love endures forever\" twenty-six times, once in every verse, as if the writer knew we'd need to hear it more than once, and in Exodus 34:6 God Himself describes His character as abounding in it.",
-    "prompt": "Write down three times when someone, or God, stayed with you when you didn't deserve it, and then pray Psalm 136's refrain after each one in your own words, as a way of practicing gratitude for love that doesn't give up."
-  },
-  {
-    "id": 14,
-    "title": "One-Line Prayers From Scripture",
-    "meaning": "Some of the most powerful prayers in the Bible are barely a sentence long, which is encouraging for anyone who feels like they can't pray well. Peter, sinking in the waves, simply cried \"Lord, save me\" (Matthew 14:30); the father of a sick boy honestly said \"I believe, help my unbelief\" (Mark 9:24); the tax collector in the temple prayed \"God, have mercy on me, a sinner\" (Luke 18:13); and young Samuel answered, \"Speak, for your servant is listening\" (1 Samuel 3:10). Each of them got a response. Nothing in those prayers is polished, and everything in them is honest, which seems to be what matters most.",
-    "prompt": "Pick the one-liner that fits your day, write it at the top of your page, and repeat it a few times throughout the day whenever you notice your mind drifting, then jot down at night whether it changed how the day felt."
-  },
-  {
-    "id": 15,
-    "title": "Postures of Prayer",
-    "meaning": "The Bible shows people praying in many positions: Solomon standing with his hands spread toward heaven (1 Kings 8:22), Paul kneeling (Ephesians 3:14), the psalmist lifting his hands (Psalm 63:4), Jesus falling with His face to the ground in Gethsemane (Matthew 26:39), and Isaac walking out into a field in the evening to meditate (Genesis 24:63). This suggests there isn't one correct way to hold your body, only a way that helps your heart pay attention. Posture doesn't make a prayer more or less heard, but it can help a restless mind settle.",
-    "prompt": "Try praying the same short prayer three different ways this week, once seated, once standing with open hands, and once on a walk, and then write down which one helped you feel most present, and why you think that is."
-  },
-  {
-    "id": 16,
-    "title": "How Jesus Prayed",
-    "meaning": "The Gospels give us a surprisingly honest peek into Jesus' prayer life. They show Him getting up well before dawn to pray in a quiet place (Mark 1:35), regularly slipping away to lonely places to pray even when crowds were looking for Him (Luke 5:16), spending a whole night in prayer before choosing His twelve disciples (Luke 6:12), and pouring out His honest feelings in Gethsemane, asking if the cup could pass while still yielding to the Father's will (Matthew 26:39). If Jesus needed quiet time and honest conversation with the Father, then it's no sign of weakness that we do too.",
-    "prompt": "Look at your week ahead and circle one small window, even ten minutes, where you could slip away to pray like Jesus did, then write down what you'd say if you could be completely honest, including the parts you'd rather not say out loud."
-  },
-  {
-    "id": 17,
-    "title": "The Lord's Prayer, Line by Line",
-    "meaning": "When the disciples asked Jesus how to pray, He gave them the prayer we now call the Lord's Prayer (Matthew 6:9-13). It turns out to line up nicely with the PRAY method: \"Our Father in heaven, hallowed be Your name\" is Praise; \"give us today our daily bread\" and \"deliver us from evil\" are Ask; \"forgive us our debts, as we also have forgiven our debtors\" is Repent; and \"Your kingdom come, Your will be done\" is Yield. It's a helpful reminder that the framework in this journal isn't a modern invention, it's a rediscovery of the shape Jesus Himself handed us.",
-    "prompt": "Slowly pray through the Lord's Prayer one line at a time, and after each line, write one sentence of your own that fits that line, for example what \"daily bread\" looks like in your life this week."
-  },
-  {
-    "id": 18,
-    "title": "Honest Prayers: Lament",
-    "meaning": "A large share of the Psalms are laments, which are prayers where the writer is hurting, confused, or even angry at God. Psalm 13 opens with \"How long, O LORD?\" repeated four times before it finally turns toward trust, while Psalm 88 is famous for ending in darkness without any neat resolution at all. The fact that these prayers are in the Bible tells us that God can handle honesty, and that faith doesn't require pretending, so if you're in a season where you can't muster up cheerful praise, you're standing in good, well-worn company.",
-    "prompt": "Write your own short lament, beginning with \"How long\" or \"Why.\" Tell God exactly how things feel without cleaning it up, and if you want to, close with one line of trust, even if it's as small as \"I'm still here.\""
-  },
-  {
-    "id": 19,
-    "title": "Breath Prayers",
-    "meaning": "A breath prayer is a very short prayer you can say in a single breath, with the first half on the inhale and the second half on the exhale. It has roots from early Christian practices, most famously with the Jesus Prayer, which grows out of the tax collector's plea in Luke 18:13. Scripture is full of lines that work well this way, like inhaling \"The Lord is my shepherd\" and exhaling \"I lack nothing\" (Psalm 23:1), or inhaling \"Be still\" and exhaling \"and know that I am God\" (Psalm 46:10). They're especially useful on anxious days when your mind is too busy for anything longer.",
-    "prompt": "Choose one verse and split it into an inhale and an exhale, write it at the top of the page, and use it a dozen times when you wake up, when you wait in line, or when you can't sleep, then note what shifted."
-  },
-  {
-    "id": 20,
-    "title": "Praying in Circles for Others",
-    "meaning": "Praying for other people can feel overwhelming when the list gets long, so one simple approach is to think in circles: beginning with the people closest to you, like family and close friends; then widening to coworkers, neighbors, and your church; then to leaders and authorities (1 Timothy 2:1-2); and finally to people who are hard for you to love, since Jesus told us to pray for those who mistreat us (Matthew 5:44). You don't have to cover every circle every day, and picking one a day keeps the habit light.",
-    "prompt": "Draw a few circles on the page, write one name in each, add one specific thing you'd like to ask God for on that person's behalf, and leave space to note any changes you notice in the weeks ahead."
-  },
-  {
-    "id": 21,
-    "title": "Waiting: Yes, No, and Not Yet",
-    "meaning": "Many believers find it helpful to think of God's answers as \"yes,\" \"no,\" or \"not yet,\" which isn't a formula from the Bible, but it fits a lot of what we see there. For example, Paul asked three times for his \"thorn\" to be removed and heard that God's grace was enough for him (2 Corinthians 12:7-9), which looks like a \"no\" to the request and a deeper \"yes\" to something else. Habakkuk was told to wait for a vision that would surely come at its appointed time (Habakkuk 2:3), which sounds like a \"not yet.\" Hannah prayed for a child for years before Samuel was born (1 Samuel 1), which turned into a \"yes\" in the end.",
-    "prompt": "Look back at one older prayer in your journal that you're still waiting on, decide whether it feels like a yes, a no, or a not yet, and write down one thing the waiting has taught you, even if it's only that you've kept praying."
-  },
-  {
-    "id": 22,
-    "title": "Hallelujah, \"Praise the LORD\"",
-    "meaning": "Hallelujah is a Hebrew phrase made of halelu, a plural command meaning \"you all, praise,\" and Yah, a short form of Yahweh, so it literally means \"praise the LORD.\" It is addressed to a group, which means every time it's sung it's a small invitation to praise together, not just alone. It closes the Psalter in a run of psalms that begin and end with it (Psalms 146 to 150), and it appears again in Revelation 19, where the Greek form echoes the same word across the whole sweep of the Bible.",
-    "prompt": "Think of one person who has pointed you toward God, thank God for them by name, and then write one way you could invite someone else into praise this week, whether by a text, a song, or a shared meal."
+    "meaning": "More than quiet. Wholeness, completeness, things the way they were meant to be.",
+    "prompt": "Ask for shalom in one area that feels incomplete and write what \u201cmade whole\u201d would look like there."
   }
 ]

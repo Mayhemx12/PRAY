@@ -1,4 +1,4 @@
-const CACHE = 'pray-v2';
+const CACHE = 'pray-v3';
 const ASSETS = [
   './',
   './index.html',

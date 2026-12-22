@@ -192,7 +192,6 @@ function renderLibrary() {
       <strong>${i.title}</strong>
       <div class="lib-detail" style="display:none;margin-top:0.5rem;color:var(--text-muted);font-size:0.95rem;">
         <p>${i.meaning}</p>
-        <p><em>Prompt:</em> ${i.prompt}</p>
       </div>
     </div>
   `).join('');
